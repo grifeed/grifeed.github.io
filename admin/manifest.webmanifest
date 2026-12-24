@@ -1,12 +1,12 @@
 {
-  "name": "GRIFEED Admin",
+  "name": "GRIFEED Studio",
   "short_name": "GRIFEED",
-  "description": "Editor visual mobile-first untuk mengelola blog GRIFEED tanpa kode.",
+  "description": "Studio penerbitan visual mobile-first untuk mengelola GRIFEED tanpa kode.",
   "start_url": "/admin/",
   "scope": "/admin/",
   "display": "standalone",
-  "background_color": "#FAFAF8",
-  "theme_color": "#161614",
+  "background_color": "#FFFFFF",
+  "theme_color": "#09090B",
   "icons": [
     {
       "src": "/admin/icon.svg",

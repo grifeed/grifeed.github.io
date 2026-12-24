@@ -5,386 +5,501 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
-  <title>GRIFEED Admin — Panel Visual</title>
+  <title>GRIFEED Studio — Panel Penerbitan</title>
   <link rel="icon" type="image/svg+xml" href="/admin/icon.svg">
   <link rel="manifest" href="/admin/manifest.webmanifest">
-  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,400..500&display=swap" rel="stylesheet">
   <script>
     (function(){try{var s=localStorage.getItem('grifeed_theme');var m=document.querySelector('meta[name="color-scheme"]');if(s==='light'||s==='dark'){if(m)m.content=s;document.documentElement.dataset.theme=s;}else{document.documentElement.dataset.theme=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}}catch(e){}})();
   </script>
   <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
-  <!-- LOGIN SCREEN -->
+  <!-- LOGIN -->
   <section id="login-view" class="login-screen">
-    <div class="login-card">
-      <div class="login-brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>GRIFEED</span>
-        <span class="brand-pill">Admin</span>
-      </div>
-      <h1>Kelola blog langsung dari ponsel</h1>
-      <p class="muted">Semua penulisan, gambar, kategori, dan tampilan diatur secara visual tanpa kode.</p>
+    <div class="login-wrap">
+      <div class="login-brand">GRIFEED<span class="mark">.</span> <span class="brand-sub">STUDIO</span></div>
+      <h1>Panel Penerbitan</h1>
+      <p class="muted">Masuk menggunakan token akses khusus untuk repositori <strong>grifeed.github.io</strong>. Tidak ada kode atau terminal yang diperlukan setelah login.</p>
 
       <form id="login-form" class="form-stack">
-        <div class="field">
-          <label for="login-owner">Pemilik GitHub</label>
-          <input id="login-owner" type="text" value="grifeed" autocomplete="username" required>
+        <div class="field-row">
+          <div class="field">
+            <label for="login-owner">Pemilik GitHub</label>
+            <input id="login-owner" type="text" value="grifeed" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-repo">Repositori</label>
+            <input id="login-repo" type="text" value="grifeed.github.io" required>
+          </div>
         </div>
         <div class="field">
-          <label for="login-repo">Nama Repositori</label>
-          <input id="login-repo" type="text" value="grifeed.github.io" required>
-        </div>
-        <div class="field">
-          <label for="login-token">Token Akses Khusus (Fine-Grained PAT)</label>
+          <label for="login-token">Fine-Grained Personal Access Token</label>
           <input id="login-token" type="password" placeholder="github_pat_..." autocomplete="current-password" required>
-          <p class="field-hint">Disimpan hanya di perangkat ini dan dikirim langsung ke GitHub.</p>
+          <p class="field-hint">Tersimpan lokal di browser perangkat ini saja dan hanya dikirim ke api.github.com.</p>
         </div>
-        <button type="submit" id="login-submit" class="btn btn-primary btn-block">Masuk ke Panel Visual</button>
+        <button type="submit" id="login-submit" class="btn btn-primary btn-block">Masuk</button>
         <p id="login-error" class="form-error" role="alert" hidden></p>
       </form>
 
       <details class="login-help">
-        <summary>Cara membuat token 1-repo (cukup sekali)</summary>
+        <summary>Panduan singkat membuat token 1-repo</summary>
         <ol>
           <li>Buka <strong>GitHub → Settings → Developer settings → Fine-grained tokens</strong>.</li>
           <li>Pilih <strong>Generate new token</strong>.</li>
-          <li>Pada <em>Repository access</em>, pilih <strong>Only select repositories → grifeed.github.io</strong>.</li>
-          <li>Pada <em>Permissions → Repository permissions</em>, ubah <strong>Contents</strong> menjadi <strong>Read and write</strong> (opsional: <strong>Actions</strong> menjadi <strong>Read-only</strong> untuk status tayang).</li>
-          <li>Salin token yang muncul lalu tempel di kolom atas.</li>
+          <li>Di <em>Repository access</em>, pilih <strong>Only select repositories → grifeed.github.io</strong>.</li>
+          <li>Di <em>Repository permissions</em>, aktifkan <strong>Contents: Read and write</strong> (opsional: <strong>Actions: Read-only</strong>).</li>
+          <li>Salin token dan tempelkan di kolom atas.</li>
         </ol>
       </details>
 
-      <a href="/" class="login-back">← Lihat halaman depan GRIFEED</a>
+      <div class="login-foot">
+        <a href="/">← Kembali ke GRIFEED</a>
+      </div>
     </div>
   </section>
 
-  <!-- MAIN APP SHELL -->
-  <div id="app-view" class="app-shell" hidden>
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="topbar-brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span id="topbar-title">GRIFEED</span>
-          <span class="status-pill" id="deploy-pill" hidden></span>
-        </div>
-        <div class="topbar-actions">
-          <button type="button" id="btn-sync" class="icon-btn" aria-label="Muat ulang data terbaru" title="Muat ulang">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          </button>
-          <a href="/" target="_blank" rel="noopener" class="icon-btn" aria-label="Buka situs live" title="Lihat blog">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-          </a>
-        </div>
+  <!-- STUDIO SHELL -->
+  <div id="app-view" class="studio-shell" hidden>
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Menu studio">
+      <div class="sidebar-top">
+        <a href="/" target="_blank" rel="noopener" class="sidebar-brand">
+          <span id="sidebar-site-name">GRIFEED</span><span class="mark">.</span>
+        </a>
+        <span class="status-tag" id="sidebar-deploy-tag" hidden></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-tab="posts">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Artikel</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="editor">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Tulis Baru</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="media">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5-11 10"/></svg>
+          <span>Media</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          <span>Situs &amp; Tampilan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button type="button" class="sidebar-util" id="btn-sync-side">Muat Ulang Data</button>
+        <a href="/" target="_blank" rel="noopener" class="sidebar-util">Lihat Situs Live ↗</a>
+        <button type="button" class="sidebar-util" id="btn-theme-side">Tema Gelap / Terang</button>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <header class="mobile-topbar">
+      <div class="mobile-topbar-left">
+        <span class="sidebar-brand"><span id="topbar-title">GRIFEED</span><span class="mark">.</span></span>
+        <span class="status-tag" id="deploy-pill" hidden></span>
+      </div>
+      <div class="mobile-topbar-right">
+        <button type="button" id="btn-sync" class="icon-btn" aria-label="Muat ulang data">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <a href="/" target="_blank" rel="noopener" class="icon-btn" aria-label="Lihat situs live">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        </a>
       </div>
     </header>
 
-    <main class="admin-main">
+    <!-- WORKSPACE -->
+    <main class="workspace">
       <!-- TAB 1: ARTIKEL -->
-      <section id="tab-posts" class="tab-panel" aria-label="Daftar artikel">
-        <div class="panel-head">
+      <section id="tab-posts" class="tab-panel" aria-label="Manajemen artikel">
+        <div class="page-head">
           <div>
             <h2>Artikel</h2>
-            <p class="muted small" id="posts-summary">Memuat artikel...</p>
+            <p class="small muted" id="posts-summary">Memuat arsip...</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btn-new-post-top">+ Tulis Baru</button>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-primary" id="btn-new-post-top">+ Tulis Artikel</button>
+          </div>
         </div>
 
-        <div id="local-draft-banner" class="info-banner" hidden>
+        <!-- Real Metrics Strip -->
+        <div class="metrics-strip" id="metrics-strip">
+          <div class="metric-cell"><span class="metric-num" id="m-total">0</span><span class="metric-lbl">Total</span></div>
+          <div class="metric-cell"><span class="metric-num" id="m-pub">0</span><span class="metric-lbl">Terbit</span></div>
+          <div class="metric-cell"><span class="metric-num" id="m-draft">0</span><span class="metric-lbl">Draf</span></div>
+          <div class="metric-cell"><span class="metric-num" id="m-words">0</span><span class="metric-lbl">Kata</span></div>
+        </div>
+
+        <div id="local-draft-banner" class="notice-bar" hidden>
           <div>
-            <strong>Draf lokal tersimpan</strong>
-            <p class="small muted" id="local-draft-info">Ada tulisan yang belum diterbitkan di perangkat ini.</p>
+            <strong>Draf lokal belum diterbitkan</strong>
+            <p class="small muted" id="local-draft-info"></p>
           </div>
-          <div class="banner-actions">
+          <div class="btn-group">
             <button type="button" class="btn btn-primary btn-sm" id="btn-restore-draft">Lanjutkan</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-discard-draft">Buang</button>
           </div>
         </div>
 
-        <div class="filter-bar">
-          <div class="search-mini">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="admin-post-search" type="search" placeholder="Cari judul artikel...">
+        <div class="toolbar-row">
+          <div class="tab-strip" role="tablist" aria-label="Filter status">
+            <button type="button" class="tab-btn active" data-filter="all">Semua</button>
+            <button type="button" class="tab-btn" data-filter="published">Terbit</button>
+            <button type="button" class="tab-btn" data-filter="draft">Draf</button>
+            <button type="button" class="tab-btn" data-filter="featured">Utama</button>
           </div>
-          <div class="chip-row" role="tablist" aria-label="Filter status artikel">
-            <button type="button" class="chip active" data-filter="all">Semua</button>
-            <button type="button" class="chip" data-filter="published">Terbit</button>
-            <button type="button" class="chip" data-filter="draft">Draf</button>
-            <button type="button" class="chip" data-filter="featured">Pilihan</button>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="admin-post-search" type="search" placeholder="Cari judul, rubrik, tag...">
           </div>
         </div>
 
-        <div id="posts-list" class="posts-list"></div>
+        <!-- Bulk Action Bar -->
+        <div id="bulk-bar" class="bulk-bar" hidden>
+          <span id="bulk-count">0 dipilih</span>
+          <div class="btn-group">
+            <button type="button" class="btn btn-ghost btn-sm" id="bulk-publish">Terbitkan</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bulk-draft">Jadikan Draf</button>
+            <button type="button" class="btn btn-danger btn-sm" id="bulk-delete">Hapus</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bulk-clear">Batal</button>
+          </div>
+        </div>
+
+        <div id="posts-list" class="posts-table"></div>
       </section>
 
-      <!-- TAB 2: TULIS (VISUAL BLOCK EDITOR) -->
-      <section id="tab-editor" class="tab-panel" aria-label="Editor artikel visual" hidden>
-        <div class="editor-toolbar-top">
-          <div class="editor-status-wrap">
-            <span id="editor-mode-label" class="badge">Artikel Baru</span>
-            <span id="editor-autosave-label" class="small muted">Siap menulis</span>
+      <!-- TAB 2: VISUAL BLOCK EDITOR -->
+      <section id="tab-editor" class="tab-panel" aria-label="Editor visual" hidden>
+        <div class="editor-header-bar">
+          <div class="editor-header-left">
+            <button type="button" id="btn-editor-back" class="btn btn-ghost btn-sm">← Artikel</button>
+            <span id="editor-mode-label" class="status-tag">Draf Baru</span>
+            <span id="editor-autosave-label" class="small muted"></span>
           </div>
-          <div class="editor-top-btns">
+          <div class="editor-header-right">
+            <button type="button" id="btn-undo" class="icon-btn" title="Urungkan" aria-label="Urungkan" disabled>↶</button>
+            <button type="button" id="btn-redo" class="icon-btn" title="Ulangi" aria-label="Ulangi" disabled>↷</button>
             <button type="button" id="btn-preview-post" class="btn btn-secondary btn-sm">Pratinjau</button>
-            <button type="button" id="btn-save-draft" class="btn btn-ghost btn-sm">Simpan Draf</button>
+            <button type="button" id="btn-save-draft" class="btn btn-ghost btn-sm">Simpan</button>
             <button type="button" id="btn-publish-post" class="btn btn-primary btn-sm">Terbitkan</button>
           </div>
         </div>
 
-        <div class="editor-surface">
-          <!-- Cover Image Card -->
-          <div class="cover-picker" id="cover-picker">
-            <div id="cover-preview-wrap" class="cover-preview-wrap" hidden>
-              <img id="cover-preview-img" alt="Pratinjau sampul">
-              <div class="cover-preview-actions">
-                <button type="button" id="btn-cover-replace" class="btn btn-secondary btn-sm">Ganti Sampul</button>
-                <button type="button" id="btn-cover-remove" class="btn btn-danger btn-sm">Hapus</button>
-              </div>
-            </div>
-            <div id="cover-empty-wrap" class="cover-empty-wrap">
-              <p class="small muted">Gambar sampul (opsional — rasio lebar direkomendasikan)</p>
-              <div class="cover-empty-btns">
-                <label class="btn btn-secondary btn-sm file-btn">
-                  Unggah dari HP
-                  <input type="file" id="cover-file-input" accept="image/*" hidden>
-                </label>
-                <button type="button" id="btn-cover-from-media" class="btn btn-ghost btn-sm">Pilih dari Media</button>
-              </div>
-            </div>
-            <input id="cover-alt-input" type="text" class="input-subtle" placeholder="Deskripsi gambar sampul (untuk aksesibilitas & SEO)" hidden>
-          </div>
-
-          <input id="post-title" type="text" class="editor-title-input" placeholder="Tulis judul artikel...">
-          <textarea id="post-excerpt" rows="2" class="editor-excerpt-input" placeholder="Ringkasan singkat (tampil di beranda & pratinjau WhatsApp)..."></textarea>
-
-          <!-- Meta Drawer Toggle -->
-          <details class="meta-details" id="post-meta-details">
-            <summary>Pengaturan Artikel (Kategori, Tag, Tanggal, Pilihan)</summary>
-            <div class="meta-grid">
-              <div class="field">
-                <label for="post-category">Kategori</label>
-                <select id="post-category"></select>
-              </div>
-              <div class="field">
-                <label for="post-date">Tanggal Terbit</label>
-                <input id="post-date" type="datetime-local">
-              </div>
-              <div class="field field-full">
-                <label for="post-tags">Tag (pisahkan dengan koma)</label>
-                <input id="post-tags" type="text" placeholder="contoh: catatan, mobile, tips">
-              </div>
-              <div class="field field-full">
-                <label for="post-slug">Alamat Tautan (otomatis dari judul)</label>
-                <div class="slug-row">
-                  <span class="slug-prefix">/post/</span>
-                  <input id="post-slug" type="text" placeholder="judul-artikel">
+        <div class="editor-layout">
+          <div class="editor-canvas">
+            <!-- Cover -->
+            <div class="cover-box" id="cover-picker">
+              <div id="cover-preview-wrap" class="cover-preview" hidden>
+                <img id="cover-preview-img" alt="Pratinjau sampul">
+                <div class="cover-actions">
+                  <label class="btn btn-secondary btn-sm file-btn">Ganti Foto<input type="file" id="cover-file-input" accept="image/*" hidden></label>
+                  <button type="button" id="btn-cover-from-media-2" class="btn btn-ghost btn-sm">Pustaka</button>
+                  <button type="button" id="btn-cover-remove" class="btn btn-danger btn-sm">Hapus</button>
                 </div>
               </div>
-              <label class="toggle-row field-full">
-                <span>
-                  <strong>Jadikan Artikel Pilihan</strong>
-                  <small class="muted">Ditampilkan paling besar di bagian atas beranda.</small>
-                </span>
-                <input id="post-featured" type="checkbox">
-              </label>
+              <div id="cover-empty-wrap" class="cover-empty">
+                <span class="small muted">Gambar sampul (16:9 direkomendasikan · otomatis WebP)</span>
+                <div class="btn-group">
+                  <label class="btn btn-secondary btn-sm file-btn">Unggah dari HP<input type="file" id="cover-file-input-empty" accept="image/*" hidden></label>
+                  <button type="button" id="btn-cover-from-media" class="btn btn-ghost btn-sm">Pilih dari Media</button>
+                </div>
+              </div>
+              <input id="cover-alt-input" type="text" class="inline-meta-input" placeholder="Deskripsi gambar sampul (wajib untuk aksesibilitas &amp; SEO)" hidden>
             </div>
-          </details>
 
-          <hr class="editor-sep">
+            <input id="post-title" type="text" class="title-field" placeholder="Judul tulisan...">
+            <textarea id="post-excerpt" rows="2" class="excerpt-field" placeholder="Ringkasan singkat (tampil di beranda dan pratinjau tautan)..."></textarea>
 
-          <!-- Inline Formatting Bar (sticky above keyboard) -->
-          <div class="inline-bar" id="inline-format-bar" aria-label="Format teks">
-            <button type="button" class="fmt-btn" data-cmd="bold" title="Tebal"><strong>B</strong></button>
-            <button type="button" class="fmt-btn" data-cmd="italic" title="Miring"><em>I</em></button>
-            <button type="button" class="fmt-btn" data-cmd="underline" title="Garis bawah"><u>U</u></button>
-            <button type="button" class="fmt-btn" data-cmd="link" title="Sisipkan tautan">Tautan</button>
-            <button type="button" class="fmt-btn" data-cmd="clear" title="Bersihkan format">Normal</button>
+            <div class="word-bar">
+              <span id="editor-word-count">0 kata · 1 mnt baca</span>
+              <button type="button" id="btn-toggle-meta-mobile" class="link-btn mobile-only">Pengaturan &amp; SEO</button>
+            </div>
+
+            <!-- Formatting Toolbar -->
+            <div class="format-bar" id="inline-format-bar" aria-label="Format teks">
+              <button type="button" class="fmt-btn" data-cmd="bold" title="Tebal"><strong>B</strong></button>
+              <button type="button" class="fmt-btn" data-cmd="italic" title="Miring"><em>I</em></button>
+              <button type="button" class="fmt-btn" data-cmd="underline" title="Garis bawah"><u>U</u></button>
+              <button type="button" class="fmt-btn" data-cmd="code" title="Kode sebaris">&lt;/&gt;</button>
+              <button type="button" class="fmt-btn" data-cmd="link" title="Tautan">Tautan</button>
+              <button type="button" class="fmt-btn" data-cmd="clear" title="Hapus format">Bersihkan</button>
+            </div>
+
+            <!-- Blocks -->
+            <div id="blocks-container" class="blocks-stack"></div>
+
+            <button type="button" id="btn-add-block" class="add-block-trigger">+ Tambah Blok Konten</button>
           </div>
 
-          <!-- Visual Block Stack -->
-          <div id="blocks-container" class="blocks-container"></div>
+          <!-- Right Inspector (Desktop sticky / Mobile collapsible drawer) -->
+          <aside class="editor-inspector" id="editor-inspector" aria-label="Pengaturan artikel">
+            <div class="inspector-head mobile-only">
+              <strong>Pengaturan &amp; SEO</strong>
+              <button type="button" id="btn-close-inspector" class="icon-btn" aria-label="Tutup">✕</button>
+            </div>
 
-          <button type="button" id="btn-add-block" class="add-block-btn">+ Tambah Blok Konten</button>
+            <div class="insp-section">
+              <h3 class="insp-title">Publikasi</h3>
+              <div class="form-stack">
+                <div class="field">
+                  <label for="post-category">Rubrik</label>
+                  <select id="post-category"></select>
+                </div>
+                <div class="field">
+                  <label for="post-date">Tanggal Terbit</label>
+                  <input id="post-date" type="datetime-local">
+                </div>
+                <div class="field">
+                  <label for="post-tags">Tag (pisahkan koma)</label>
+                  <input id="post-tags" type="text" placeholder="catatan, mobile, ulasan">
+                </div>
+                <div class="field">
+                  <label for="post-slug">Alamat Tautan (Slug)</label>
+                  <div class="slug-box">
+                    <span>/post/</span>
+                    <input id="post-slug" type="text" placeholder="judul-tulisan">
+                  </div>
+                </div>
+                <label class="check-row">
+                  <span>Artikel Utama (Paling Atas)</span>
+                  <input id="post-featured" type="checkbox">
+                </label>
+              </div>
+            </div>
+
+            <div class="insp-section">
+              <h3 class="insp-title">Kelengkapan SEO</h3>
+              <ul class="seo-checks" id="seo-checks"></ul>
+            </div>
+
+            <div class="insp-section">
+              <h3 class="insp-title">Pratinjau Tautan</h3>
+              <div class="share-preview-card">
+                <div class="sp-img" id="sp-img" hidden><img id="sp-img-el" alt=""></div>
+                <div class="sp-body">
+                  <span class="sp-domain">grifeed.github.io</span>
+                  <p class="sp-title" id="sp-title">Judul tulisan...</p>
+                  <p class="sp-desc" id="sp-desc">Ringkasan artikel akan tampil di sini saat tautan dibagikan ke WhatsApp atau hasil pencarian Google.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
       <!-- TAB 3: MEDIA -->
       <section id="tab-media" class="tab-panel" aria-label="Pustaka media" hidden>
-        <div class="panel-head">
+        <div class="page-head">
           <div>
-            <h2>Media</h2>
-            <p class="muted small" id="media-summary">0 gambar</p>
+            <h2>Pustaka Media</h2>
+            <p class="small muted" id="media-summary">0 gambar</p>
           </div>
-          <label class="btn btn-primary btn-sm file-btn">
-            + Unggah Foto
-            <input type="file" id="media-upload-input" accept="image/*" hidden>
-          </label>
+          <div class="btn-group">
+            <button type="button" id="btn-clean-media" class="btn btn-ghost btn-sm">Rapikan Tak Terpakai</button>
+            <label class="btn btn-primary btn-sm file-btn">+ Unggah Foto<input type="file" id="media-upload-input" accept="image/*" multiple hidden></label>
+          </div>
         </div>
-        <p class="muted small media-tip">Setiap foto dari galeri HP otomatis diubah ke WebP ringan (lebar maks. 1400 px) sebelum diunggah.</p>
+
+        <div class="toolbar-row">
+          <div class="tab-strip">
+            <button type="button" class="tab-btn active" data-mfilter="all">Semua</button>
+            <button type="button" class="tab-btn" data-mfilter="used">Dipakai</button>
+            <button type="button" class="tab-btn" data-mfilter="unused">Tidak Terpakai</button>
+          </div>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="media-search" type="search" placeholder="Cari nama file...">
+          </div>
+        </div>
+
         <div id="media-grid" class="media-grid"></div>
       </section>
 
       <!-- TAB 4: SITUS & TAMPILAN -->
-      <section id="tab-settings" class="tab-panel" aria-label="Pengaturan situs dan tampilan" hidden>
-        <div class="panel-head">
+      <section id="tab-settings" class="tab-panel" aria-label="Pengaturan situs" hidden>
+        <div class="page-head">
           <div>
             <h2>Situs &amp; Tampilan</h2>
-            <p class="muted small">Ubah identitas, tagline, warna, dan kategori secara visual.</p>
+            <p class="small muted">Seluruh identitas, tipografi, rubrik, dan halaman Tentang diatur secara visual.</p>
           </div>
-          <button type="button" id="btn-save-settings" class="btn btn-primary btn-sm">Simpan Perubahan</button>
+          <button type="button" id="btn-save-settings" class="btn btn-primary">Simpan Perubahan</button>
         </div>
 
-        <div class="settings-card">
-          <h3>Identitas Blog</h3>
-          <div class="form-stack">
-            <div class="field">
-              <label for="set-site-name">Nama Blog</label>
-              <input id="set-site-name" type="text">
-            </div>
-            <div class="field">
-              <label for="set-tagline">Tagline</label>
-              <input id="set-tagline" type="text" placeholder="Tulis tagline singkat di sini...">
-            </div>
-            <div class="field">
-              <label for="set-description">Deskripsi Singkat (SEO &amp; Pratinjau Share)</label>
-              <textarea id="set-description" rows="2"></textarea>
-            </div>
-            <div class="field">
-              <label for="set-footer-note">Catatan Footer</label>
-              <input id="set-footer-note" type="text">
-            </div>
-            <div class="two-col">
-              <div class="field">
-                <label for="set-author-name">Nama Penulis</label>
-                <input id="set-author-name" type="text">
+        <div class="settings-grid">
+          <div class="set-block">
+            <h3>Identitas Publikasi</h3>
+            <div class="form-stack">
+              <div class="field-row">
+                <div class="field"><label for="set-site-name">Nama Blog</label><input id="set-site-name" type="text"></div>
+                <div class="field"><label for="set-posts-per-page">Artikel per Halaman</label><input id="set-posts-per-page" type="number" min="4" max="24" value="12"></div>
               </div>
-              <div class="field">
-                <label for="set-author-role">Peran Singkat</label>
-                <input id="set-author-role" type="text">
+              <div class="field"><label for="set-tagline">Tagline</label><input id="set-tagline" type="text" placeholder="Tulis tagline singkat..."></div>
+              <div class="field"><label for="set-description">Deskripsi SEO &amp; Sidebar</label><textarea id="set-description" rows="2"></textarea></div>
+              <div class="field"><label for="set-footer-note">Catatan Footer</label><input id="set-footer-note" type="text"></div>
+            </div>
+          </div>
+
+          <div class="set-block">
+            <h3>Profil Penulis</h3>
+            <div class="avatar-upload-row">
+              <img id="set-avatar-preview" class="avatar-preview" alt="" hidden>
+              <span id="set-avatar-fallback" class="avatar-fallback">R</span>
+              <div class="btn-group">
+                <label class="btn btn-secondary btn-sm file-btn">Unggah Foto<input type="file" id="set-avatar-file" accept="image/*" hidden></label>
+                <button type="button" id="btn-avatar-clear" class="btn btn-ghost btn-sm">Hapus</button>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div class="settings-card">
-          <h3>Warna Aksen &amp; Tema Default</h3>
-          <div class="swatch-row" id="accent-swatches">
-            <button type="button" class="swatch" data-light="#C2410C" data-dark="#F97316" style="--sw:#C2410C">Terracotta</button>
-            <button type="button" class="swatch" data-light="#161614" data-dark="#F2F1EC" style="--sw:#161614">Monokrom</button>
-            <button type="button" class="swatch" data-light="#1D4ED8" data-dark="#60A5FA" style="--sw:#1D4ED8">Biru Tinta</button>
-            <button type="button" class="swatch" data-light="#15803D" data-dark="#4ADE80" style="--sw:#15803D">Hijau Hutan</button>
-            <button type="button" class="swatch" data-light="#9D174D" data-dark="#F472B6" style="--sw:#9D174D">Berry</button>
-          </div>
-          <div class="two-col" style="margin-top:14px">
-            <div class="field">
-              <label for="set-accent-light">Aksen Terang</label>
-              <input id="set-accent-light" type="color" class="color-input">
-            </div>
-            <div class="field">
-              <label for="set-accent-dark">Aksen Gelap</label>
-              <input id="set-accent-dark" type="color" class="color-input">
+            <div class="form-stack" style="margin-top:12px">
+              <div class="field-row">
+                <div class="field"><label for="set-author-name">Nama Penulis</label><input id="set-author-name" type="text"></div>
+                <div class="field"><label for="set-author-role">Peran / Jabatan</label><input id="set-author-role" type="text"></div>
+              </div>
+              <div class="field"><label for="set-author-bio">Bio Singkat</label><textarea id="set-author-bio" rows="2"></textarea></div>
             </div>
           </div>
-          <div class="field" style="margin-top:12px">
-            <label for="set-theme-default">Tema Default Pengunjung</label>
-            <select id="set-theme-default">
-              <option value="auto">Otomatis mengikuti ponsel pembaca</option>
-              <option value="light">Selalu Terang</option>
-              <option value="dark">Selalu Gelap</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="settings-card">
-          <div class="card-head-row">
-            <h3>Kategori</h3>
-            <button type="button" id="btn-add-category" class="btn btn-secondary btn-sm">+ Tambah</button>
-          </div>
-          <div id="categories-editor" class="categories-editor"></div>
-        </div>
-
-        <div class="settings-card">
-          <h3>Halaman Tentang</h3>
-          <div class="form-stack">
-            <div class="field">
-              <label for="set-about-title">Judul Halaman</label>
-              <input id="set-about-title" type="text">
+          <div class="set-block">
+            <h3>Tipografi &amp; Palet Warna</h3>
+            <div class="field" style="margin-bottom:14px">
+              <label for="set-font-pairing">Pasangan Huruf</label>
+              <select id="set-font-pairing">
+                <option value="editorial">Editorial (Newsreader Serif + Inter Sans)</option>
+                <option value="modern">Modern (Inter Sans)</option>
+                <option value="classic">Klasik (Newsreader Serif)</option>
+              </select>
             </div>
-            <div class="field">
-              <label for="set-about-lead">Kalimat Pembuka</label>
-              <textarea id="set-about-lead" rows="2"></textarea>
+            <div class="field" style="margin-bottom:12px">
+              <label>Preset Warna</label>
+              <div class="swatch-row" id="accent-swatches">
+                <button type="button" class="swatch" data-al="#09090B" data-ad="#FAFAFA" data-hl="#B91C1C" data-hd="#EF4444" style="--sw:#09090B;--sw2:#B91C1C">Tinta &amp; Merah</button>
+                <button type="button" class="swatch" data-al="#0F172A" data-ad="#F8FAFC" data-hl="#1D4ED8" data-hd="#60A5FA" style="--sw:#0F172A;--sw2:#1D4ED8">Biru Kobalt</button>
+                <button type="button" class="swatch" data-al="#14291E" data-ad="#F0FDF4" data-hl="#15803D" data-hd="#4ADE80" style="--sw:#14291E;--sw2:#15803D">Hijau Pinus</button>
+                <button type="button" class="swatch" data-al="#1C1917" data-ad="#FAF9F6" data-hl="#B45309" data-hd="#F59E0B" style="--sw:#1C1917;--sw2:#B45309">Ochre</button>
+              </div>
             </div>
-            <div class="field">
-              <label for="set-about-body">Isi Halaman Tentang (pisahkan paragraf dengan baris kosong)</label>
-              <textarea id="set-about-body" rows="5"></textarea>
+            <div class="field-row">
+              <div class="field"><label for="set-highlight-light">Aksen Sorot (Terang)</label><input id="set-highlight-light" type="color" class="color-input"></div>
+              <div class="field"><label for="set-highlight-dark">Aksen Sorot (Gelap)</label><input id="set-highlight-dark" type="color" class="color-input"></div>
+            </div>
+            <div class="field" style="margin-top:12px">
+              <label for="set-theme-default">Tema Default Pembaca</label>
+              <select id="set-theme-default">
+                <option value="auto">Otomatis mengikuti perangkat</option>
+                <option value="light">Selalu Terang</option>
+                <option value="dark">Selalu Gelap</option>
+              </select>
             </div>
           </div>
-        </div>
 
-        <div class="settings-card">
-          <h3>Tautan Sosial Media</h3>
-          <div class="form-stack">
-            <div class="field"><label for="set-soc-email">Email</label><input id="set-soc-email" type="email" placeholder="halo@contoh.com"></div>
-            <div class="field"><label for="set-soc-instagram">Instagram</label><input id="set-soc-instagram" type="text" placeholder="@username atau tautan"></div>
-            <div class="field"><label for="set-soc-x">X (Twitter)</label><input id="set-soc-x" type="text" placeholder="@username atau tautan"></div>
-            <div class="field"><label for="set-soc-threads">Threads</label><input id="set-soc-threads" type="text" placeholder="@username atau tautan"></div>
-            <div class="field"><label for="set-soc-youtube">YouTube</label><input id="set-soc-youtube" type="url" placeholder="https://youtube.com/@..."></div>
+          <div class="set-block">
+            <h3>Opsi Tampilan Halaman</h3>
+            <div class="toggle-list">
+              <label class="check-row"><span>Tampilkan tagline di beranda</span><input id="feat-tagline" type="checkbox"></label>
+              <label class="check-row"><span>Tampilkan tanggal edisi di beranda</span><input id="feat-edition" type="checkbox"></label>
+              <label class="check-row"><span>Tampilkan estimasi waktu baca</span><input id="feat-reading" type="checkbox"></label>
+              <label class="check-row"><span>Tampilkan baris penulis di artikel</span><input id="feat-author" type="checkbox"></label>
+              <label class="check-row"><span>Aktifkan Daftar Isi otomatis (≥ 2 subjudul)</span><input id="feat-toc" type="checkbox"></label>
+              <label class="check-row"><span>Tampilkan bacaan terkait di akhir artikel</span><input id="feat-related" type="checkbox"></label>
+            </div>
           </div>
-        </div>
 
-        <div class="settings-card settings-danger">
-          <h3>Koneksi Perangkat</h3>
-          <p class="small muted" id="conn-info"></p>
-          <div class="banner-actions">
-            <button type="button" id="btn-admin-theme" class="btn btn-secondary btn-sm">Ganti Tema Admin</button>
-            <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Keluar &amp; Hapus Token</button>
+          <div class="set-block set-full">
+            <div class="card-head-row">
+              <h3>Manajemen Rubrik</h3>
+              <button type="button" id="btn-add-category" class="btn btn-secondary btn-sm">+ Tambah Rubrik</button>
+            </div>
+            <div id="categories-editor" class="categories-editor"></div>
+          </div>
+
+          <div class="set-block set-full">
+            <div class="card-head-row">
+              <h3>Halaman Tentang</h3>
+              <button type="button" id="btn-add-about-block" class="btn btn-secondary btn-sm">+ Tambah Blok</button>
+            </div>
+            <div class="form-stack" style="margin-bottom:14px">
+              <div class="field"><label for="set-about-title">Judul Halaman</label><input id="set-about-title" type="text"></div>
+              <div class="field"><label for="set-about-lead">Kalimat Pembuka</label><textarea id="set-about-lead" rows="2"></textarea></div>
+            </div>
+            <div id="about-blocks-editor" class="blocks-stack"></div>
+          </div>
+
+          <div class="set-block set-full">
+            <h3>Tautan Sosial Media</h3>
+            <div class="social-grid">
+              <div class="field"><label for="set-soc-email">Email</label><input id="set-soc-email" type="email" placeholder="halo@contoh.com"></div>
+              <div class="field"><label for="set-soc-instagram">Instagram</label><input id="set-soc-instagram" type="text" placeholder="@username"></div>
+              <div class="field"><label for="set-soc-x">X (Twitter)</label><input id="set-soc-x" type="text" placeholder="@username"></div>
+              <div class="field"><label for="set-soc-threads">Threads</label><input id="set-soc-threads" type="text" placeholder="@username"></div>
+              <div class="field"><label for="set-soc-youtube">YouTube</label><input id="set-soc-youtube" type="url" placeholder="https://youtube.com/@..."></div>
+              <div class="field"><label for="set-soc-linkedin">LinkedIn</label><input id="set-soc-linkedin" type="url" placeholder="https://linkedin.com/in/..."></div>
+              <div class="field"><label for="set-soc-github">GitHub</label><input id="set-soc-github" type="text" placeholder="@username"></div>
+            </div>
+          </div>
+
+          <div class="set-block set-full">
+            <h3>Cadangan &amp; Perangkat</h3>
+            <p class="small muted" id="conn-info" style="margin:0 0 12px"></p>
+            <div class="btn-group">
+              <button type="button" id="btn-export-backup" class="btn btn-secondary btn-sm">Unduh Cadangan (JSON)</button>
+              <button type="button" id="btn-admin-theme" class="btn btn-ghost btn-sm">Ganti Tema Studio</button>
+              <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Keluar &amp; Hapus Token</button>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- BOTTOM TAB BAR -->
-    <nav class="admin-nav" aria-label="Menu Admin">
-      <button type="button" class="admin-nav-btn active" data-tab="posts">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <!-- MOBILE BOTTOM NAV (hidden on desktop!) -->
+    <nav class="mobile-nav" aria-label="Navigasi mobile studio">
+      <button type="button" class="mnav-btn active" data-tab="posts">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         <span>Artikel</span>
       </button>
-      <button type="button" class="admin-nav-btn" data-tab="editor">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      <button type="button" class="mnav-btn" data-tab="editor">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
         <span>Tulis</span>
       </button>
-      <button type="button" class="admin-nav-btn" data-tab="media">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5-11 10"/></svg>
+      <button type="button" class="mnav-btn" data-tab="media">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5-11 10"/></svg>
         <span>Media</span>
       </button>
-      <button type="button" class="admin-nav-btn" data-tab="settings">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <button type="button" class="mnav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
         <span>Situs</span>
       </button>
     </nav>
   </div>
 
-  <!-- MODAL: ADD BLOCK SHEET -->
+  <!-- DIALOG: ADD BLOCK -->
   <dialog id="add-block-dialog" class="sheet-dialog" closedby="any" aria-labelledby="add-block-title">
     <div class="sheet-head">
-      <h1 id="add-block-title">Pilih Blok Konten</h1>
+      <h1 id="add-block-title">Sisipkan Blok Konten</h1>
       <form method="dialog"><button type="submit" class="icon-btn" aria-label="Tutup">✕</button></form>
     </div>
     <div class="block-picker-grid">
-      <button type="button" class="block-pick-btn" data-block-type="paragraph"><strong>Paragraf</strong><span>Teks bacaan utama</span></button>
-      <button type="button" class="block-pick-btn" data-block-type="heading"><strong>Subjudul</strong><span>Pemisah bagian besar / sedang</span></button>
-      <button type="button" class="block-pick-btn" data-block-type="image"><strong>Gambar</strong><span>Foto dari HP atau Media</span></button>
-      <button type="button" class="block-pick-btn" data-block-type="quote"><strong>Kutipan</strong><span>Sorotan kalimat &amp; tokoh</span></button>
-      <button type="button" class="block-pick-btn" data-block-type="list"><strong>Daftar</strong><span>Poin atau bernomor</span></button>
-      <button type="button" class="block-pick-btn" data-block-type="callout"><strong>Kotak Sorotan</strong><span>Catatan penting beraksen</span></button>
-      <button type="button" class="block-pick-btn" data-block-type="youtube"><strong>Video YouTube</strong><span>Tempel tautan biasa</span></button>
-      <button type="button" class="block-pick-btn" data-block-type="divider"><strong>Garis Pemisah</strong><span>Jeda antar bagian</span></button>
+      <button type="button" class="block-pick" data-block-type="paragraph"><strong>Paragraf</strong><span>Teks bacaan utama</span></button>
+      <button type="button" class="block-pick" data-block-type="heading"><strong>Subjudul</strong><span>Pemisah bagian (H2 / H3)</span></button>
+      <button type="button" class="block-pick" data-block-type="image"><strong>Gambar</strong><span>Unggah WebP atau Media</span></button>
+      <button type="button" class="block-pick" data-block-type="quote"><strong>Kutipan</strong><span>Pernyataan &amp; sumber</span></button>
+      <button type="button" class="block-pick" data-block-type="list"><strong>Daftar</strong><span>Poin, nomor, checklist</span></button>
+      <button type="button" class="block-pick" data-block-type="callout"><strong>Kotak Catatan</strong><span>Info, tips, penting</span></button>
+      <button type="button" class="block-pick" data-block-type="table"><strong>Tabel</strong><span>Perbandingan baris/kolom</span></button>
+      <button type="button" class="block-pick" data-block-type="code"><strong>Kode</strong><span>Snippet teknis rapi</span></button>
+      <button type="button" class="block-pick" data-block-type="youtube"><strong>Video YouTube</strong><span>Tempel tautan biasa</span></button>
+      <button type="button" class="block-pick" data-block-type="divider"><strong>Garis Pemisah</strong><span>Jeda antar bagian</span></button>
     </div>
   </dialog>
 
-  <!-- MODAL: MEDIA PICKER -->
-  <dialog id="media-picker-dialog" class="sheet-dialog" closedby="any" aria-labelledby="media-picker-title">
+  <!-- DIALOG: MEDIA PICKER -->
+  <dialog id="media-picker-dialog" class="sheet-dialog wide-dialog" closedby="any" aria-labelledby="media-picker-title">
     <div class="sheet-head">
       <h1 id="media-picker-title">Pilih dari Pustaka Media</h1>
       <form method="dialog"><button type="submit" class="icon-btn" aria-label="Tutup">✕</button></form>
@@ -392,7 +507,7 @@
     <div id="media-picker-grid" class="media-grid"></div>
   </dialog>
 
-  <!-- MODAL: LINK PROMPT -->
+  <!-- DIALOG: LINK -->
   <dialog id="link-dialog" class="sheet-dialog" closedby="any" aria-labelledby="link-dialog-title">
     <div class="sheet-head">
       <h1 id="link-dialog-title">Sisipkan Tautan</h1>
@@ -410,26 +525,31 @@
     </form>
   </dialog>
 
-  <!-- MODAL: PREVIEW ARTICLE -->
+  <!-- DIALOG: PREVIEW -->
   <dialog id="preview-dialog" class="sheet-dialog preview-dialog" closedby="any" aria-labelledby="preview-dialog-title">
     <div class="sheet-head">
-      <h1 id="preview-dialog-title">Pratinjau Tampilan Pembaca</h1>
-      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Tutup">✕</button></form>
+      <h1 id="preview-dialog-title">Pratinjau Artikel</h1>
+      <div class="btn-group">
+        <button type="button" class="btn btn-ghost btn-sm" id="prev-mode-mobile">Ponsel</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="prev-mode-desktop">Penuh</button>
+        <form method="dialog"><button type="submit" class="icon-btn" aria-label="Tutup">✕</button></form>
+      </div>
     </div>
-    <div id="preview-content" class="preview-body"></div>
+    <div id="preview-frame-wrap" class="preview-frame">
+      <div id="preview-content" class="preview-body"></div>
+    </div>
   </dialog>
 
-  <!-- MODAL: CONFIRMATION -->
+  <!-- DIALOG: CONFIRM -->
   <dialog id="confirm-dialog" class="sheet-dialog" closedby="closerequest" aria-labelledby="confirm-title">
     <h1 id="confirm-title">Konfirmasi</h1>
-    <p id="confirm-message" class="muted"></p>
+    <p id="confirm-message" class="muted" style="margin:10px 0 0"></p>
     <form method="dialog" class="dialog-actions">
       <button type="submit" value="cancel" class="btn btn-ghost" autofocus>Batal</button>
       <button type="submit" value="confirm" id="confirm-ok-btn" class="btn btn-danger">Ya, Lanjutkan</button>
     </form>
   </dialog>
 
-  <!-- GLOBAL BUSY OVERLAY -->
   <div id="busy-overlay" class="busy-overlay" hidden aria-live="assertive">
     <div class="busy-card">
       <div class="spinner" aria-hidden="true"></div>

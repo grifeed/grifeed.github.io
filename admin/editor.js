@@ -1,4 +1,4 @@
-// GRIFEED Visual Block Editor helpers (sanitization, block factory, preview renderer).
+// GRIFEED Studio Visual Block Editor helpers (10 block types, safe sanitizer, preview renderer).
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -119,13 +119,17 @@ export function createBlock(type) {
     case "heading":
       return { type: "heading", level: 2, text: "" };
     case "image":
-      return { type: "image", src: "", alt: "", caption: "", width: 1200, height: 675 };
+      return { type: "image", src: "", alt: "", caption: "", layout: "normal", width: 1200, height: 675 };
     case "quote":
       return { type: "quote", text: "", cite: "" };
     case "list":
       return { type: "list", style: "unordered", items: [""] };
     case "callout":
-      return { type: "callout", title: "Catatan", text: "" };
+      return { type: "callout", tone: "neutral", title: "Catatan", text: "" };
+    case "code":
+      return { type: "code", language: "javascript", code: "" };
+    case "table":
+      return { type: "table", headers: ["Kolom 1", "Kolom 2"], rows: [["", ""]] };
     case "youtube":
       return { type: "youtube", url: "", title: "", caption: "" };
     case "divider":
@@ -142,25 +146,48 @@ export const BLOCK_LABELS = {
   image: "Gambar",
   quote: "Kutipan",
   list: "Daftar",
-  callout: "Kotak Sorotan",
+  callout: "Kotak Catatan",
+  code: "Kode",
+  table: "Tabel",
   youtube: "Video YouTube",
   divider: "Garis Pemisah"
 };
 
 export function normalizeRichContent(el) {
   if (!el) return "";
-  return sanitizeInlineHtml(el.innerHTML.replace(/<div><br><\/div>/gi, "<br>").replace(/<div>/gi, "<br>").replace(/<\/div>/gi, ""));
+  return sanitizeInlineHtml(
+    el.innerHTML
+      .replace(/<div><br><\/div>/gi, "<br>")
+      .replace(/<div>/gi, "<br>")
+      .replace(/<\/div>/gi, "")
+  );
+}
+
+export function countWords(blocks) {
+  if (!Array.isArray(blocks)) return 0;
+  let total = 0;
+  for (const b of blocks) {
+    if (!b) continue;
+    const itemText = Array.isArray(b.items)
+      ? b.items.map((x) => (typeof x === "string" ? x : x?.text || "")).join(" ")
+      : "";
+    const rowText = Array.isArray(b.rows) ? b.rows.flat().join(" ") : "";
+    const str = [b.html || "", b.text || "", b.title || "", b.caption || "", b.code || "", itemText, rowText]
+      .join(" ")
+      .replace(/<[^>]*>/g, " ");
+    total += str.trim().split(/\s+/).filter(Boolean).length;
+  }
+  return total;
 }
 
 export function renderPreviewHtml(post, resolveMediaUrl) {
   const parts = [];
   if (post.cover?.src) {
-    const imgSrc = resolveMediaUrl(post.cover.src);
-    parts.push(`<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(post.cover.alt || post.title)}">`);
+    parts.push(`<img src="${escapeHtml(resolveMediaUrl(post.cover.src))}" alt="${escapeHtml(post.cover.alt || post.title)}">`);
   }
-  parts.push(`<h2 style="margin:8px 0 6px;font-size:1.55rem;line-height:1.2;">${escapeHtml(post.title || "Tanpa Judul")}</h2>`);
+  parts.push(`<h2 style="margin:8px 0 6px;font-size:1.7rem;line-height:1.18;">${escapeHtml(post.title || "Tanpa Judul")}</h2>`);
   if (post.excerpt) {
-    parts.push(`<p style="color:var(--text-muted);margin:0 0 18px;">${escapeHtml(post.excerpt)}</p>`);
+    parts.push(`<p style="color:var(--text-muted);font-family:var(--font-sans);font-size:.96rem;margin:0 0 18px;">${escapeHtml(post.excerpt)}</p>`);
   }
 
   for (const b of post.blocks || []) {
@@ -182,7 +209,7 @@ export function renderPreviewHtml(post, resolveMediaUrl) {
         if (b.src) {
           parts.push(
             `<figure style="margin:14px 0;"><img src="${escapeHtml(resolveMediaUrl(b.src))}" alt="${escapeHtml(b.alt || "")}">` +
-            (b.caption ? `<figcaption style="text-align:center;font-size:.82rem;color:var(--text-muted);">${escapeHtml(b.caption)}</figcaption>` : "") +
+            (b.caption ? `<figcaption style="font-family:var(--font-sans);font-size:.8rem;color:var(--text-muted);">${escapeHtml(b.caption)}</figcaption>` : "") +
             `</figure>`
           );
         }
@@ -192,42 +219,58 @@ export function renderPreviewHtml(post, resolveMediaUrl) {
         if (String(b.text || "").trim()) {
           parts.push(
             `<blockquote><p style="margin:0;">${escapeHtml(b.text)}</p>` +
-            (b.cite ? `<cite style="display:block;margin-top:6px;font-style:normal;font-size:.85rem;color:var(--text-muted);">— ${escapeHtml(b.cite)}</cite>` : "") +
+            (b.cite ? `<cite style="display:block;margin-top:6px;font-family:var(--font-sans);font-style:normal;font-size:.76rem;text-transform:uppercase;color:var(--text-muted);">${escapeHtml(b.cite)}</cite>` : "") +
             `</blockquote>`
           );
         }
         break;
       }
       case "list": {
-        const items = (b.items || []).map((x) => sanitizeInlineHtml(x)).filter((x) => x.replace(/<[^>]*>/g, "").trim());
+        const items = (b.items || []).map((x) => (typeof x === "string" ? x : x?.text || "")).filter((x) => x.replace(/<[^>]*>/g, "").trim());
         if (items.length) {
           const tag = b.style === "ordered" ? "ol" : "ul";
-          parts.push(`<${tag}>${items.map((x) => `<li>${x}</li>`).join("")}</${tag}>`);
+          parts.push(`<${tag}>${items.map((x) => `<li>${sanitizeInlineHtml(x)}</li>`).join("")}</${tag}>`);
         }
         break;
       }
       case "callout": {
         if (String(b.title || "").trim() || String(b.text || "").trim()) {
+          const borderCol = b.tone === "important" ? "var(--highlight)" : "var(--text)";
           parts.push(
-            `<div class="preview-callout">` +
-            (b.title ? `<strong style="color:var(--accent);display:block;margin-bottom:4px;">${escapeHtml(b.title)}</strong>` : "") +
+            `<div class="preview-callout" style="border-left-color:${borderCol};">` +
+            (b.title ? `<strong style="display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">${escapeHtml(b.title)}</strong>` : "") +
             `<span>${sanitizeInlineHtml(b.text || "")}</span></div>`
           );
         }
+        break;
+      }
+      case "code": {
+        if (String(b.code || "").trim()) {
+          parts.push(`<pre><code>${escapeHtml(b.code)}</code></pre>`);
+        }
+        break;
+      }
+      case "table": {
+        const headers = b.headers || [];
+        const rows = b.rows || [];
+        parts.push(
+          `<table><thead><tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>` +
+          `<tbody>${rows.map((r) => `<tr>${headers.map((_, i) => `<td>${escapeHtml(r[i] || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+        );
         break;
       }
       case "youtube": {
         const id = extractYouTubeId(b.url);
         if (id) {
           parts.push(
-            `<figure style="margin:14px 0;"><img src="https://i.ytimg.com/vi/${escapeHtml(id)}/hqdefault.jpg" alt="Pratinjau Video YouTube">` +
-            `<figcaption style="text-align:center;font-size:.82rem;color:var(--text-muted);">Video YouTube (${escapeHtml(id)})${b.caption ? ` — ${escapeHtml(b.caption)}` : ""}</figcaption></figure>`
+            `<figure style="margin:14px 0;"><img src="https://i.ytimg.com/vi/${escapeHtml(id)}/hqdefault.jpg" alt="Video YouTube">` +
+            `<figcaption style="font-family:var(--font-sans);font-size:.8rem;color:var(--text-muted);">Video YouTube (${escapeHtml(id)})${b.caption ? ` — ${escapeHtml(b.caption)}` : ""}</figcaption></figure>`
           );
         }
         break;
       }
       case "divider":
-        parts.push(`<hr>`);
+        parts.push(`<hr style="border:0;border-top:1px solid var(--border);margin:20px 0;">`);
         break;
       default:
         break;

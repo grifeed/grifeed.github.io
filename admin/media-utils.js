@@ -23,6 +23,19 @@ export function formatBytes(bytes) {
   return `${(n / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+export function readImageDimensions(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => resolve({
+      width: img.naturalWidth || 1200,
+      height: img.naturalHeight || 675
+    });
+    img.onerror = () => resolve({ width: 1200, height: 675 });
+    img.src = src;
+  });
+}
+
 function loadImageFromFile(file) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
