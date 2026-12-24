@@ -1,0 +1,46 @@
+{
+  "slug": "alur-menulis-dari-ponsel-tanpa-kode",
+  "title": "Alur Menulis dari Ponsel Tanpa Membuka Laptop",
+  "excerpt": "Ringkasan cara kerja editor blok visual, kompresi gambar otomatis di browser, dan proses penerbitan satu klik di GRIFEED.",
+  "category": "panduan",
+  "tags": ["panduan", "mobile", "admin"],
+  "cover": {
+    "src": "/media/grifeed-notes.svg",
+    "alt": "Diagram tiga langkah menulis dari ponsel di GRIFEED",
+    "width": 1200,
+    "height": 675
+  },
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-22T08:30:00+07:00",
+  "updatedAt": "2026-12-22T08:30:00+07:00",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "html": "Saat sedang berada di luar meja kerja, menulis artikel tidak seharusnya menunggu akses ke editor kode atau perintah terminal. Seluruh alur penerbitan di situs ini berjalan langsung dari browser ponsel."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Tiga Tahap Utama"
+    },
+    {
+      "type": "list",
+      "style": "ordered",
+      "items": [
+        "Susun isi tulisan dengan blok visual (paragraf, subjudul, gambar, kutipan, tabel, atau daftar).",
+        "Pilih foto langsung dari galeri HP; sistem otomatis mengecilkan resolusi dan mengonversinya ke WebP.",
+        "Tekan Terbitkan—gambar dan data artikel dikirim dalam satu transaksi atomik sehingga tidak ada halaman setengah jadi."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Draf Lokal dan Cadangan"
+    },
+    {
+      "type": "paragraph",
+      "html": "Jika sinyal seluler putus saat mengetik, perubahan Anda tetap tersimpan lokal di browser. Anda juga dapat mengunduh cadangan penuh seluruh data blog dalam format JSON kapan saja lewat menu <strong>Situs</strong>."
+    }
+  ]
+}

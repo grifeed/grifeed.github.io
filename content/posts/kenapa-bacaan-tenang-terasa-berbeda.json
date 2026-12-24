@@ -1,12 +1,12 @@
 {
   "slug": "kenapa-bacaan-tenang-terasa-berbeda",
-  "title": "Kenapa Ruang Baca yang Tenang Terasa Berbeda",
-  "excerpt": "Tiga elemen kecil—tipografi, ruang kosong, dan kecepatan muat—yang diam-diam menentukan kenyamanan membaca di ponsel.",
+  "title": "Tipografi, Lebar Baris, dan Kenapa Mata Cepat Lelah di Ponsel",
+  "excerpt": "Tiga parameter teknis sederhana—skala huruf, panjang baris, dan kontras—yang menentukan apakah sebuah artikel selesai dibaca atau ditutup di paragraf pertama.",
   "category": "wawasan",
-  "tags": ["tipografi", "mobile", "membaca"],
+  "tags": ["tipografi", "mobile", "desain"],
   "cover": {
     "src": "/media/grifeed-mobile.svg",
-    "alt": "Ilustrasi layar ponsel editorial dengan garis tipografi bersih",
+    "alt": "Poster skala tipografi editorial GRIFEED",
     "width": 1200,
     "height": 675
   },
@@ -17,34 +17,40 @@
   "blocks": [
     {
       "type": "paragraph",
-      "html": "Pernahkah Anda membuka sebuah artikel di ponsel, lalu langsung menutupnya dalam tiga detik meski judulnya menarik? Sering kali penyebabnya bukan isi tulisannya, melainkan <strong>beban visual</strong> yang terlalu padat."
+      "html": "Banyak halaman blog terlihat rapi di layar komputer, tetapi langsung terasa sempit atau berisik ketika dibuka dari ponsel. Masalahnya hampir selalu berulang pada tiga hal yang sebenarnya mudah diperbaiki."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "1. Ritme Baris dan Ruang Kosong"
+      "text": "1. Kontras Antara Judul dan Isi"
     },
     {
       "type": "paragraph",
-      "html": "Jarak antarbaris yang longgar dan margin samping yang konsisten memberi ruang bagi mata untuk beristirahat. Alih-alih memenuhi layar dengan hiasan, ruang kosong justru menonjolkan kalimat yang benar-benar penting."
+      "html": "Memadukan huruf serif editorial untuk judul dengan sans-serif tajam pada metadata membantu mata mengenali hierarki tanpa mengandalkan banyak warna atau kotak pembungkus."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "2. Kecepatan di Jaringan Seluler"
+      "text": "2. Panjang Baris dan Spasi Vertikal"
     },
     {
       "type": "paragraph",
-      "html": "Ketika halaman terbuka seketika tanpa lompatan tata letak saat gambar dimuat, rasa percaya pembaca terbentuk otomatis. Itulah sebabnya GRIFEED menggunakan gambar berdimensi eksplisit dan halaman statis murni."
+      "html": "Pada desktop, teks yang membentang selebar layar memaksa mata melompat jauh dari kanan ke kiri. Membatasi lebar kolom baca di kisaran <strong>62–66 karakter</strong> menjaga fokus membaca tetap stabil."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "3. Konsistensi Mode Terang dan Gelap"
+      "text": "3. Dimensi Gambar Eksplisit"
     },
     {
       "type": "paragraph",
-      "html": "Membaca di malam hari membutuhkan kontras yang lembut—bukan putih menyilaukan dan bukan hitam pekat yang keras. Dengan palet hangat di kedua mode, peralihan terasa alami mengikuti pengaturan ponsel Anda."
+      "html": "Setiap gambar yang diunggah lewat panel Admin menyimpan lebar dan tinggi aslinya. Browser bisa langsung mencadangkan ruang yang tepat sebelum gambar selesai dimuat sehingga paragraf di bawahnya tidak melompat."
+    },
+    {
+      "type": "callout",
+      "tone": "important",
+      "title": "Catatan Performa",
+      "text": "Semakin sedikit skrip pihak ketiga yang dijalankan saat membuka artikel, semakin cepat halaman muncul pada koneksi seluler yang tidak stabil."
     }
   ]
 }

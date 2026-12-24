@@ -1,12 +1,12 @@
 {
   "slug": "selamat-datang-di-grifeed",
   "title": "Selamat Datang di GRIFEED",
-  "excerpt": "Catatan pembuka tentang ruang baca mobile-first yang bersih, cepat, dan sepenuhnya dikelola secara visual dari ponsel.",
+  "excerpt": "Catatan pembuka tentang cara situs ini dikelola langsung dari ponsel—tanpa terminal, tanpa editor kode, dan tanpa beban skrip berlebih.",
   "category": "catatan",
-  "tags": ["grifeed", "rilis", "editorial"],
+  "tags": ["grifeed", "rilis", "catatan"],
   "cover": {
     "src": "/media/grifeed-welcome.svg",
-    "alt": "Ilustrasi editorial pembuka GRIFEED dengan bidang geometris hangat",
+    "alt": "Poster edisi 01 GRIFEED",
     "width": 1200,
     "height": 675
   },
@@ -17,48 +17,57 @@
   "blocks": [
     {
       "type": "paragraph",
-      "html": "Selamat datang di <strong>GRIFEED</strong>. Ini adalah artikel contoh pertama yang bisa Anda ubah atau hapus kapan saja secara visual melalui halaman <strong>Admin</strong> di ponsel."
+      "html": "Ini adalah tulisan contoh pertama di <strong>GRIFEED</strong>. Anda dapat menyunting seluruh teks, mengganti gambar sampul, atau menghapusnya kapan saja dari panel <strong>Admin</strong>."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Dirancang dari Layar Kecil"
+      "text": "Ringkas dari Sisi Pembaca dan Penulis"
     },
     {
       "type": "paragraph",
-      "html": "Sebagian besar pembaca hari ini membaca dari genggaman tangan. Karena itu setiap jarak, ukuran huruf, rasio gambar, dan tombol navigasi di GRIFEED diuji lebih dulu pada layar ponsel agar nyaman dibaca dalam waktu lama."
+      "html": "Halaman depan dirakit menjadi berkas HTML statis agar terbuka cepat di jaringan seluler. Di sisi lain, panel pengelolaan menyediakan editor blok visual yang seluruh perubahannya diterbitkan lewat satu klik."
     },
     {
       "type": "callout",
-      "title": "Tips Pertama",
-      "text": "Buka menu Situs di panel Admin untuk mengganti tagline placeholder, memilih warna aksen favorit, dan menulis ulang halaman Tentang sesuai karakter Anda."
+      "tone": "tip",
+      "title": "Mulai dari Menu Situs",
+      "text": "Ganti tagline placeholder, unggah foto profil penulis, atur pilihan tipografi, dan sesuaikan daftar rubrik langsung dari tab Situs di panel Admin."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "Apa yang Bisa Anda Masukkan ke Artikel?"
+      "text": "Format Konten yang Didukung"
     },
     {
-      "type": "list",
-      "style": "unordered",
-      "items": [
-        "Paragraf dengan teks tebal, miring, garis bawah, atau tautan.",
-        "Subjudul besar dan sedang untuk memecah bacaan agar tidak melelahkan.",
-        "Gambar dari galeri ponsel yang otomatis dikompres ringan ke format WebP.",
-        "Kutipan inspiratif, daftar poin, kotak sorotan, garis pemisah, dan video YouTube."
+      "type": "table",
+      "headers": ["Jenis Blok", "Kegunaan Utama"],
+      "rows": [
+        ["Paragraf & Subjudul", "Struktur bacaan utama dan daftar isi otomatis"],
+        ["Gambar WebP", "Kompresi langsung dari galeri ponsel sebelum unggah"],
+        ["Kutipan & Sorotan", "Menegaskan argumen penting atau catatan samping"],
+        ["Tabel & Daftar Periksa", "Perbandingan data dan langkah kerja praktis"],
+        ["Kode & Video YouTube", "Snippet teknis bersih dan embed ringan saat diklik"]
       ]
     },
     {
       "type": "quote",
-      "text": "Ruang baca terbaik adalah yang membuat pembacanya lupa pada layar, lalu fokus pada gagasan.",
-      "cite": "GRIFEED"
+      "text": "Struktur yang jelas lebih awet daripada hiasan yang ramai.",
+      "cite": "Redaksi GRIFEED"
     },
     {
-      "type": "divider"
+      "type": "heading",
+      "level": 2,
+      "text": "Daftar Periksa Sebelum Rilis Pertama"
     },
     {
-      "type": "paragraph",
-      "html": "Setiap kali Anda menekan tombol <em>Terbitkan</em> di Admin, seluruh halaman artikel, beranda, arsip kategori, pencarian, hingga RSS Feed diperbarui otomatis di latar belakang."
+      "type": "list",
+      "style": "checklist",
+      "items": [
+        { "text": "Tentukan tagline resmi GRIFEED di menu Situs.", "checked": false },
+        { "text": "Sesuaikan nama rubrik dan deskripsinya.", "checked": false },
+        { "text": "Hapus atau ganti artikel contoh ini dengan tulisan pertama Anda.", "checked": false }
+      ]
     }
   ]
 }
