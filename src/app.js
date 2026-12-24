@@ -33,7 +33,6 @@
     }
   }
 
-  // Two-state toggle per Modern Web Guidance: reverts to system when target matches OS
   function toggleTheme() {
     const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     const target = current === "dark" ? "light" : "dark";
@@ -44,9 +43,7 @@
       } else {
         localStorage.setItem(THEME_KEY, target);
       }
-    } catch {
-      // Storage blocked; still apply for current view
-    }
+    } catch {}
     applyTheme(target);
   }
 
@@ -55,12 +52,10 @@
   });
 
   window.addEventListener("storage", (e) => {
-    if (e.key === THEME_KEY) {
-      applyTheme(e.newValue);
-    }
+    if (e.key === THEME_KEY) applyTheme(e.newValue);
   });
 
-  // Fallback reading progress bar only when CSS scroll-timeline is unsupported
+  // Fallback reading progress bar when CSS scroll-timeline is unsupported
   const progressBar = document.getElementById("reading-progress-bar");
   if (progressBar && !(window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()"))) {
     let ticking = false;
@@ -102,9 +97,7 @@
   });
 
   document.querySelectorAll("[data-copy-url]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      copyText(btn.dataset.copyUrl || location.href);
-    });
+    btn.addEventListener("click", () => copyText(btn.dataset.copyUrl || location.href));
   });
 
   async function copyText(text) {
@@ -128,7 +121,7 @@
     }
   }
 
-  // Privacy-enhanced YouTube click-to-load facade
+  // YouTube click-to-load facade
   document.querySelectorAll(".video-facade[data-youtube-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.youtubeId || "";
@@ -157,10 +150,10 @@
 
     async function loadIndex() {
       if (indexCache) return indexCache;
-      searchStatus.textContent = "Memuat daftar artikel...";
+      searchStatus.textContent = "Memuat arsip...";
       try {
         const res = await fetch("/search-index.json", { cache: "no-cache" });
-        if (!res.ok) throw new Error("Gagal memuat");
+        if (!res.ok) throw new Error("Gagal");
         indexCache = await res.json();
         return indexCache;
       } catch {
@@ -177,36 +170,36 @@
 
     function renderResults(items, query) {
       searchResults.innerHTML = "";
-      if (!query) {
-        searchStatus.textContent = `${items.length} artikel tersedia. Ketik kata kunci untuk memfilter.`;
-      } else {
-        searchStatus.textContent = `${items.length} hasil untuk “${query}”.`;
-      }
+      searchStatus.textContent = query
+        ? `${items.length} hasil untuk “${query}”.`
+        : `${items.length} tulisan tersedia.`;
 
       if (items.length === 0) {
-        searchResults.innerHTML = `<div class="empty-state"><p>Tidak ada artikel yang cocok.</p></div>`;
+        searchResults.innerHTML = `<div class="empty-state"><p>Tidak ada tulisan yang cocok.</p></div>`;
         return;
       }
 
       const frag = document.createDocumentFragment();
       for (const item of items) {
         const article = document.createElement("article");
-        article.className = "post-card";
+        article.className = `story-row${item.cover ? "" : " no-media"}`;
         const thumb = item.cover
-          ? `<a href="${escapeDom(item.url)}" class="post-card-media" tabindex="-1" aria-hidden="true">
+          ? `<a href="${escapeDom(item.url)}" class="story-row-media" tabindex="-1" aria-hidden="true">
                <img src="${escapeDom(item.cover)}" alt="${escapeDom(item.title)}" width="1200" height="675" loading="lazy" decoding="async">
              </a>`
           : "";
-        article.innerHTML = `${thumb}
-          <div class="post-card-body">
-            <div class="post-meta-row">
-              ${item.category ? `<span class="eyebrow">${escapeDom(item.category)}</span>` : ""}
+        article.innerHTML = `
+          <div class="story-row-body">
+            <div class="meta-line">
+              ${item.category ? `<span class="meta-cat">${escapeDom(item.category)}</span><span class="sep">·</span>` : ""}
               <span>${escapeDom(item.date)}</span>
+              <span class="sep">·</span>
+              <span>${Number(item.readingTime) || 1} mnt baca</span>
             </div>
-            <h2 class="post-card-title"><a href="${escapeDom(item.url)}">${escapeDom(item.title)}</a></h2>
-            ${item.excerpt ? `<p class="post-card-excerpt">${escapeDom(item.excerpt)}</p>` : ""}
-            <p class="post-card-foot">${Number(item.readingTime) || 1} menit baca</p>
-          </div>`;
+            <h3 class="story-row-title"><a href="${escapeDom(item.url)}">${escapeDom(item.title)}</a></h3>
+            ${item.excerpt ? `<p class="story-row-excerpt">${escapeDom(item.excerpt)}</p>` : ""}
+          </div>
+          ${thumb}`;
         frag.appendChild(article);
       }
       searchResults.appendChild(frag);
@@ -216,28 +209,20 @@
     const runSearch = async () => {
       const q = searchInput.value.trim();
       const index = await loadIndex();
-      if (!q) {
-        renderResults(index, "");
-        return;
-      }
+      if (!q) { renderResults(index, ""); return; }
       const lower = q.toLowerCase();
-      const matched = index.filter((item) => {
-        const hay = [
-          item.title,
-          item.excerpt,
-          item.category,
-          Array.isArray(item.tags) ? item.tags.join(" ") : ""
-        ]
+      const matched = index.filter((item) =>
+        [item.title, item.excerpt, item.category, Array.isArray(item.tags) ? item.tags.join(" ") : ""]
           .join(" ")
-          .toLowerCase();
-        return hay.includes(lower);
-      });
+          .toLowerCase()
+          .includes(lower)
+      );
       renderResults(matched, q);
     };
 
     searchInput.addEventListener("input", () => {
       clearTimeout(debounce);
-      debounce = setTimeout(runSearch, 120);
+      debounce = setTimeout(runSearch, 100);
     });
 
     runSearch();

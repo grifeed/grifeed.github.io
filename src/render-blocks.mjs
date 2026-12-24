@@ -1,5 +1,5 @@
 // Shared safe rendering utilities for GRIFEED (zero dependencies).
-// Enforces strict HTML escaping, URL protocol allowlisting, and block validation.
+// Supports 10 editorial block types, strict HTML escaping, URL allowlisting, and TOC extraction.
 
 const MONTHS_ID = [
   "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
@@ -98,7 +98,6 @@ export function sanitizeInlineHtml(input) {
     if (!part) continue;
     const match = part.match(/^<(\/?)(strong|b|em|i|u|code|br|a)(?:\s+([^>]*))?>$/i);
     if (!match) {
-      // Escape plain text (including any disallowed tags that slipped in)
       out += escapeHtml(part);
       continue;
     }
@@ -154,9 +153,27 @@ export function stripHtml(input) {
   return String(input ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
+export function extractToc(blocks) {
+  if (!Array.isArray(blocks)) return [];
+  const used = new Map();
+  const items = [];
+  for (const b of blocks) {
+    if (!b || b.type !== "heading") continue;
+    const text = String(b.text ?? "").trim();
+    if (!text) continue;
+    const base = slugify(text, "bagian");
+    const count = used.get(base) || 0;
+    used.set(base, count + 1);
+    const id = count === 0 ? base : `${base}-${count + 1}`;
+    items.push({ id, text, level: Number(b.level) === 3 ? 3 : 2 });
+  }
+  return items;
+}
+
 export function renderBlocks(blocks, { eagerFirstImage = false } = {}) {
   if (!Array.isArray(blocks)) return "";
   let firstImageSeen = false;
+  const headingIds = new Map();
   const htmlParts = [];
 
   for (const block of blocks) {
@@ -175,7 +192,10 @@ export function renderBlocks(blocks, { eagerFirstImage = false } = {}) {
         const text = String(block.text ?? "").trim();
         if (!text) break;
         const level = Number(block.level) === 3 ? 3 : 2;
-        const id = slugify(text, "bagian");
+        const base = slugify(text, "bagian");
+        const count = headingIds.get(base) || 0;
+        headingIds.set(base, count + 1);
+        const id = count === 0 ? base : `${base}-${count + 1}`;
         htmlParts.push(`<h${level} id="${escapeHtml(id)}">${escapeHtml(text)}</h${level}>`);
         break;
       }
@@ -185,6 +205,7 @@ export function renderBlocks(blocks, { eagerFirstImage = false } = {}) {
         if (!src) break;
         const alt = String(block.alt ?? "").trim();
         const caption = String(block.caption ?? "").trim();
+        const isWide = block.layout === "wide";
         const w = Number.isFinite(Number(block.width)) && Number(block.width) > 0 ? Math.round(Number(block.width)) : 0;
         const h = Number.isFinite(Number(block.height)) && Number(block.height) > 0 ? Math.round(Number(block.height)) : 0;
         const isEager = eagerFirstImage && !firstImageSeen;
@@ -194,7 +215,7 @@ export function renderBlocks(blocks, { eagerFirstImage = false } = {}) {
           ? ` fetchpriority="high" decoding="sync"`
           : ` loading="lazy" decoding="async"`;
         htmlParts.push(
-          `<figure class="article-figure">` +
+          `<figure class="article-figure${isWide ? " is-wide" : ""}">` +
             `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${dimAttrs}${loadAttrs}>` +
             (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "") +
           `</figure>`
@@ -209,32 +230,76 @@ export function renderBlocks(blocks, { eagerFirstImage = false } = {}) {
         htmlParts.push(
           `<blockquote class="article-quote">` +
             `<p>${escapeHtml(text)}</p>` +
-            (cite ? `<cite>— ${escapeHtml(cite)}</cite>` : "") +
+            (cite ? `<cite>${escapeHtml(cite)}</cite>` : "") +
           `</blockquote>`
         );
         break;
       }
 
       case "list": {
-        const items = Array.isArray(block.items)
-          ? block.items.map((item) => sanitizeInlineHtml(item)).filter((item) => stripHtml(item))
-          : [];
-        if (items.length === 0) break;
+        const items = Array.isArray(block.items) ? block.items : [];
+        if (block.style === "checklist") {
+          const valid = items.filter((it) => it && stripHtml(sanitizeInlineHtml(typeof it === "string" ? it : it.text ?? "")));
+          if (!valid.length) break;
+          htmlParts.push(
+            `<ul class="article-checklist">` +
+              valid.map((it) => {
+                const checked = typeof it === "object" && Boolean(it.checked);
+                const text = sanitizeInlineHtml(typeof it === "string" ? it : it.text ?? "");
+                return `<li class="${checked ? "is-checked" : ""}"><span class="check-box" aria-hidden="true">${checked ? "✓" : ""}</span><span>${text}</span></li>`;
+              }).join("") +
+            `</ul>`
+          );
+          break;
+        }
+        const cleaned = items
+          .map((item) => sanitizeInlineHtml(typeof item === "string" ? item : item?.text ?? ""))
+          .filter((item) => stripHtml(item));
+        if (cleaned.length === 0) break;
         const tag = block.style === "ordered" ? "ol" : "ul";
-        htmlParts.push(`<${tag}>${items.map((i) => `<li>${i}</li>`).join("")}</${tag}>`);
+        htmlParts.push(`<${tag}>${cleaned.map((i) => `<li>${i}</li>`).join("")}</${tag}>`);
         break;
       }
 
       case "callout": {
         const title = String(block.title ?? "").trim();
         const text = sanitizeInlineHtml(block.html ?? block.text ?? "");
+        const tone = ["neutral", "important", "tip"].includes(block.tone) ? block.tone : "neutral";
         if (!title && !stripHtml(text)) break;
         htmlParts.push(
-          `<aside class="article-callout" role="note">` +
+          `<aside class="article-callout tone-${tone}" role="note">` +
             (title ? `<p class="article-callout-title">${escapeHtml(title)}</p>` : "") +
             (stripHtml(text) ? `<p class="article-callout-body">${text}</p>` : "") +
           `</aside>`
         );
+        break;
+      }
+
+      case "code": {
+        const code = String(block.code ?? "").replace(/\r\n/g, "\n");
+        if (!code.trim()) break;
+        const lang = String(block.language ?? "").trim().replace(/[^a-zA-Z0-9#+-]/g, "");
+        htmlParts.push(
+          `<figure class="article-code">` +
+            (lang ? `<div class="code-head"><span>${escapeHtml(lang)}</span></div>` : "") +
+            `<pre><code${lang ? ` class="language-${escapeHtml(lang)}"` : ""}>${escapeHtml(code)}</code></pre>` +
+          `</figure>`
+        );
+        break;
+      }
+
+      case "table": {
+        const headers = Array.isArray(block.headers) ? block.headers : [];
+        const rows = Array.isArray(block.rows) ? block.rows : [];
+        const colCount = Math.max(headers.length, ...rows.map((r) => (Array.isArray(r) ? r.length : 0)), 0);
+        if (colCount === 0) break;
+        const thead = headers.some((h) => String(h ?? "").trim())
+          ? `<thead><tr>${Array.from({ length: colCount }, (_, i) => `<th>${escapeHtml(headers[i] ?? "")}</th>`).join("")}</tr></thead>`
+          : "";
+        const tbody = rows.length
+          ? `<tbody>${rows.map((r) => `<tr>${Array.from({ length: colCount }, (_, i) => `<td>${escapeHtml(Array.isArray(r) ? r[i] ?? "" : "")}</td>`).join("")}</tr>`).join("")}</tbody>`
+          : "";
+        htmlParts.push(`<div class="article-table-wrap"><table class="article-table">${thead}${tbody}</table></div>`);
         break;
       }
 
@@ -255,7 +320,7 @@ export function renderBlocks(blocks, { eagerFirstImage = false } = {}) {
               `<img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(title)}" width="480" height="360" loading="lazy" decoding="async">` +
               `<span class="video-facade-overlay" aria-hidden="true">` +
                 `<span class="video-play-btn">` +
-                  `<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>` +
+                  `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>` +
                 `</span>` +
               `</span>` +
             `</button>` +
@@ -278,12 +343,20 @@ export function estimateReadingTime(blocks) {
   let words = 0;
   for (const b of blocks) {
     if (!b) continue;
+    const itemText = Array.isArray(b.items)
+      ? b.items.map((x) => stripHtml(typeof x === "string" ? x : x?.text ?? "")).join(" ")
+      : "";
+    const rowText = Array.isArray(b.rows)
+      ? b.rows.flat().join(" ")
+      : "";
     const text = [
       b.html ? stripHtml(b.html) : "",
       b.text ?? "",
       b.title ?? "",
       b.caption ?? "",
-      Array.isArray(b.items) ? b.items.map((x) => stripHtml(x)).join(" ") : ""
+      b.code ?? "",
+      itemText,
+      rowText
     ].join(" ");
     const tokens = text.trim().split(/\s+/).filter(Boolean);
     words += tokens.length;
@@ -294,7 +367,6 @@ export function estimateReadingTime(blocks) {
 export function formatDateId(iso, { long = false } = {}) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  // Format reliably in Asia/Jakarta (WIB)
   try {
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Jakarta",
