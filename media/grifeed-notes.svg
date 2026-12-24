@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Ilustrasi alur kerja penerbitan visual">
+  <rect width="1200" height="675" fill="#ECEAE4"/>
+  <g stroke="#D6D3CB" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="675"/>
+    <line x1="440" y1="0" x2="440" y2="675"/>
+    <line x1="800" y1="0" x2="800" y2="675"/>
+    <line x1="1120" y1="0" x2="1120" y2="675"/>
+    <line x1="0" y1="225" x2="1200" y2="225"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+  </g>
+  <rect x="80" y="130" width="320" height="295" fill="#FFFFFF" stroke="#09090B" stroke-width="2"/>
+  <rect x="440" y="130" width="320" height="295" fill="#09090B"/>
+  <rect x="800" y="130" width="320" height="295" fill="#B91C1C"/>
+  <text x="116" y="196" fill="#09090B" font-family="ui-monospace, monospace" font-size="18">01 · TULIS</text>
+  <text x="116" y="346" fill="#09090B" font-family="Georgia, serif" font-size="52">Blok</text>
+  <text x="116" y="396" fill="#52525B" font-family="system-ui, sans-serif" font-size="22">Editor visual</text>
+  <text x="476" y="196" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="18">02 · KOMPRES</text>
+  <text x="476" y="346" fill="#FAFAFA" font-family="Georgia, serif" font-size="52">WebP</text>
+  <text x="476" y="396" fill="#D4D4D8" font-family="system-ui, sans-serif" font-size="22">Otomatis di HP</text>
+  <text x="836" y="196" fill="#FEE2E2" font-family="ui-monospace, monospace" font-size="18">03 · TAYANG</text>
+  <text x="836" y="346" fill="#FFFFFF" font-family="Georgia, serif" font-size="52">Live</text>
+  <text x="836" y="396" fill="#FEE2E2" font-family="system-ui, sans-serif" font-size="22">Commit atomik</text>
+  <text x="80" y="545" fill="#18181B" font-family="Georgia, serif" font-size="40">Dari draf ponsel ke arsip statis dalam satu klik.</text>
+</svg>

@@ -1,20 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Ilustrasi ruang baca mobile GRIFEED">
-  <rect width="1200" height="675" fill="#181816"/>
-  <circle cx="290" cy="540" r="220" fill="#C2410C" opacity="0.24"/>
-  <circle cx="960" cy="140" r="160" fill="#F5F1E8" opacity="0.06"/>
-  <rect x="445" y="72" width="310" height="532" rx="44" fill="#FAFAF8" stroke="#34332F" stroke-width="10"/>
-  <rect x="555" y="96" width="90" height="10" rx="5" fill="#D6D1C7"/>
-  <rect x="485" y="138" width="92" height="14" rx="7" fill="#C2410C"/>
-  <rect x="485" y="176" width="230" height="128" rx="16" fill="#E8E1D5"/>
-  <circle cx="655" cy="222" r="26" fill="#C2410C"/>
-  <rect x="485" y="330" width="225" height="22" rx="6" fill="#161614"/>
-  <rect x="485" y="364" width="180" height="22" rx="6" fill="#161614"/>
-  <rect x="485" y="410" width="230" height="11" rx="5" fill="#8C877E"/>
-  <rect x="485" y="432" width="212" height="11" rx="5" fill="#B8B2A7"/>
-  <rect x="485" y="454" width="196" height="11" rx="5" fill="#B8B2A7"/>
-  <line x1="485" y1="538" x2="715" y2="538" stroke="#E5DFD3" stroke-width="2"/>
-  <circle cx="515" cy="566" r="9" fill="#C2410C"/>
-  <circle cx="572" cy="566" r="8" fill="#C7C1B6"/>
-  <circle cx="628" cy="566" r="8" fill="#C7C1B6"/>
-  <circle cx="685" cy="566" r="8" fill="#C7C1B6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Ilustrasi struktur tipografi editorial">
+  <rect width="1200" height="675" fill="#F4F4F5"/>
+  <g stroke="#E4E4E7" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="675"/>
+    <line x1="600" y1="0" x2="600" y2="675"/>
+    <line x1="1120" y1="0" x2="1120" y2="675"/>
+    <line x1="0" y1="110" x2="1200" y2="110"/>
+    <line x1="0" y1="565" x2="1200" y2="565"/>
+  </g>
+  <text x="80" y="88" fill="#52525B" font-family="ui-monospace, monospace" font-size="17" letter-spacing="3">RUBRIK · WAWASAN</text>
+  <text x="1120" y="88" text-anchor="end" fill="#B91C1C" font-family="ui-monospace, monospace" font-size="17" letter-spacing="2">NO. 02</text>
+  <text x="80" y="458" fill="#09090B" font-family="Georgia, 'Times New Roman', serif" font-size="340" font-weight="400" letter-spacing="-12">Aa</text>
+  <line x1="628" y1="220" x2="1080" y2="220" stroke="#09090B" stroke-width="2"/>
+  <text x="628" y="280" fill="#09090B" font-family="Georgia, 'Times New Roman', serif" font-size="48" letter-spacing="-1">Skala, kontras,</text>
+  <text x="628" y="340" fill="#09090B" font-family="Georgia, 'Times New Roman', serif" font-size="48" letter-spacing="-1">dan ritme baris.</text>
+  <text x="628" y="420" fill="#52525B" font-family="ui-monospace, monospace" font-size="19">measure: 64ch / leading: 1.72</text>
+  <text x="628" y="455" fill="#52525B" font-family="ui-monospace, monospace" font-size="19">viewport: 360px — 1440px</text>
+  <rect x="80" y="563" width="120" height="4" fill="#09090B"/>
 </svg>
