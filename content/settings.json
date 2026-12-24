@@ -1,0 +1,44 @@
+{
+  "siteName": "GRIFEED",
+  "siteUrl": "https://grifeed.github.io",
+  "tagline": "Tagline placeholder — ubah lewat menu Situs di Admin",
+  "description": "GRIFEED adalah ruang baca mobile-first dengan kurasi catatan, gagasan, dan cerita pilihan yang bersih tanpa bising.",
+  "language": "id",
+  "themeDefault": "auto",
+  "accentLight": "#C2410C",
+  "accentDark": "#F97316",
+  "ogImage": "/assets/og-default.svg",
+  "footerNote": "Diterbitkan dengan tenang untuk layar ponsel.",
+  "author": {
+    "name": "Redaksi GRIFEED",
+    "role": "Penulis & Kurator",
+    "avatar": ""
+  },
+  "about": {
+    "title": "Tentang GRIFEED",
+    "lead": "Ruang baca ringan, bersih, dan dirancang sepenuhnya untuk kenyamanan di layar ponsel.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "html": "<strong>GRIFEED</strong> hadir dengan satu prinsip sederhana: tulisan yang baik layak dibaca tanpa gangguan. Tidak ada iklan pop-up, tidak ada pelacak berat, dan tidak ada tata letak yang berdesakan."
+      },
+      {
+        "type": "paragraph",
+        "html": "Seluruh isi halaman ini—mulai dari profil, tagline, warna aksen, hingga setiap artikel—dikelola secara visual langsung dari ponsel tanpa menyentuh baris kode."
+      },
+      {
+        "type": "quote",
+        "text": "Detail kecil menentukan ketenangan sebuah ruang baca.",
+        "cite": "GRIFEED"
+      }
+    ]
+  },
+  "social": {
+    "email": "",
+    "instagram": "",
+    "x": "",
+    "threads": "",
+    "youtube": ""
+  },
+  "postsPerPage": 10
+}

@@ -1,0 +1,6 @@
+[
+  { "slug": "catatan", "name": "Catatan", "description": "Tulisan singkat, refleksi, dan pengamatan sehari-hari." },
+  { "slug": "wawasan", "name": "Wawasan", "description": "Gagasan mendalam dan sudut pandang pilihan." },
+  { "slug": "kurasi", "name": "Kurasi", "description": "Rangkuman bacaan, referensi, dan tautan bernilai." },
+  { "slug": "panduan", "name": "Panduan", "description": "Langkah praktis yang ringkas dan mudah diikuti." }
+]
