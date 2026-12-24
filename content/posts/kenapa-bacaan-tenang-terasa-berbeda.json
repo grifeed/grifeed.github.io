@@ -1,0 +1,50 @@
+{
+  "slug": "kenapa-bacaan-tenang-terasa-berbeda",
+  "title": "Kenapa Ruang Baca yang Tenang Terasa Berbeda",
+  "excerpt": "Tiga elemen kecil—tipografi, ruang kosong, dan kecepatan muat—yang diam-diam menentukan kenyamanan membaca di ponsel.",
+  "category": "wawasan",
+  "tags": ["tipografi", "mobile", "membaca"],
+  "cover": {
+    "src": "/media/grifeed-mobile.svg",
+    "alt": "Ilustrasi layar ponsel editorial dengan garis tipografi bersih",
+    "width": 1200,
+    "height": 675
+  },
+  "status": "published",
+  "featured": false,
+  "publishedAt": "2026-12-23T09:00:00+07:00",
+  "updatedAt": "2026-12-23T09:00:00+07:00",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "html": "Pernahkah Anda membuka sebuah artikel di ponsel, lalu langsung menutupnya dalam tiga detik meski judulnya menarik? Sering kali penyebabnya bukan isi tulisannya, melainkan <strong>beban visual</strong> yang terlalu padat."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. Ritme Baris dan Ruang Kosong"
+    },
+    {
+      "type": "paragraph",
+      "html": "Jarak antarbaris yang longgar dan margin samping yang konsisten memberi ruang bagi mata untuk beristirahat. Alih-alih memenuhi layar dengan hiasan, ruang kosong justru menonjolkan kalimat yang benar-benar penting."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. Kecepatan di Jaringan Seluler"
+    },
+    {
+      "type": "paragraph",
+      "html": "Ketika halaman terbuka seketika tanpa lompatan tata letak saat gambar dimuat, rasa percaya pembaca terbentuk otomatis. Itulah sebabnya GRIFEED menggunakan gambar berdimensi eksplisit dan halaman statis murni."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3. Konsistensi Mode Terang dan Gelap"
+    },
+    {
+      "type": "paragraph",
+      "html": "Membaca di malam hari membutuhkan kontras yang lembut—bukan putih menyilaukan dan bukan hitam pekat yang keras. Dengan palet hangat di kedua mode, peralihan terasa alami mengikuti pengaturan ponsel Anda."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "selamat-datang-di-grifeed",
+  "title": "Selamat Datang di GRIFEED",
+  "excerpt": "Catatan pembuka tentang ruang baca mobile-first yang bersih, cepat, dan sepenuhnya dikelola secara visual dari ponsel.",
+  "category": "catatan",
+  "tags": ["grifeed", "rilis", "editorial"],
+  "cover": {
+    "src": "/media/grifeed-welcome.svg",
+    "alt": "Ilustrasi editorial pembuka GRIFEED dengan bidang geometris hangat",
+    "width": 1200,
+    "height": 675
+  },
+  "status": "published",
+  "featured": true,
+  "publishedAt": "2026-12-24T10:00:00+07:00",
+  "updatedAt": "2026-12-24T10:00:00+07:00",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "html": "Selamat datang di <strong>GRIFEED</strong>. Ini adalah artikel contoh pertama yang bisa Anda ubah atau hapus kapan saja secara visual melalui halaman <strong>Admin</strong> di ponsel."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Dirancang dari Layar Kecil"
+    },
+    {
+      "type": "paragraph",
+      "html": "Sebagian besar pembaca hari ini membaca dari genggaman tangan. Karena itu setiap jarak, ukuran huruf, rasio gambar, dan tombol navigasi di GRIFEED diuji lebih dulu pada layar ponsel agar nyaman dibaca dalam waktu lama."
+    },
+    {
+      "type": "callout",
+      "title": "Tips Pertama",
+      "text": "Buka menu Situs di panel Admin untuk mengganti tagline placeholder, memilih warna aksen favorit, dan menulis ulang halaman Tentang sesuai karakter Anda."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Apa yang Bisa Anda Masukkan ke Artikel?"
+    },
+    {
+      "type": "list",
+      "style": "unordered",
+      "items": [
+        "Paragraf dengan teks tebal, miring, garis bawah, atau tautan.",
+        "Subjudul besar dan sedang untuk memecah bacaan agar tidak melelahkan.",
+        "Gambar dari galeri ponsel yang otomatis dikompres ringan ke format WebP.",
+        "Kutipan inspiratif, daftar poin, kotak sorotan, garis pemisah, dan video YouTube."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Ruang baca terbaik adalah yang membuat pembacanya lupa pada layar, lalu fokus pada gagasan.",
+      "cite": "GRIFEED"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "paragraph",
+      "html": "Setiap kali Anda menekan tombol <em>Terbitkan</em> di Admin, seluruh halaman artikel, beranda, arsip kategori, pencarian, hingga RSS Feed diperbarui otomatis di latar belakang."
+    }
+  ]
+}
