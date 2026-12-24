@@ -61,6 +61,7 @@ html[data-font="classic"] {
 *, *::before, *::after {
   box-sizing: border-box;
 }
+[hidden] { display: none !important; }
 
 html {
   font-family: var(--font-sans);
@@ -499,7 +500,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .story-row-media {
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
