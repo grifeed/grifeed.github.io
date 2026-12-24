@@ -1,35 +1,51 @@
 {
   "siteName": "GRIFEED",
   "siteUrl": "https://grifeed.github.io",
-  "tagline": "Tagline placeholder — ubah lewat menu Situs di Admin",
-  "description": "GRIFEED adalah ruang baca mobile-first dengan kurasi catatan, gagasan, dan cerita pilihan yang bersih tanpa bising.",
+  "tagline": "Tagline placeholder — ubah di menu Situs",
+  "description": "Publikasi independen berisi catatan, ulasan, dan laporan pilihan yang disusun ringkas untuk layar ponsel maupun desktop.",
   "language": "id",
   "themeDefault": "auto",
-  "accentLight": "#C2410C",
-  "accentDark": "#F97316",
+  "fontPairing": "editorial",
+  "accentLight": "#09090B",
+  "accentDark": "#FAFAFA",
+  "highlightLight": "#B91C1C",
+  "highlightDark": "#EF4444",
   "ogImage": "/assets/og-default.svg",
-  "footerNote": "Diterbitkan dengan tenang untuk layar ponsel.",
+  "footerNote": "Publikasi independen · GRIFEED",
+  "features": {
+    "showTagline": true,
+    "showEditionDate": true,
+    "showReadingTime": true,
+    "showAuthorBox": true,
+    "showToc": true,
+    "showRelated": true
+  },
   "author": {
     "name": "Redaksi GRIFEED",
-    "role": "Penulis & Kurator",
+    "role": "Editor",
+    "bio": "Menulis catatan, ulasan, dan laporan singkat langsung dari lapangan.",
     "avatar": ""
   },
   "about": {
     "title": "Tentang GRIFEED",
-    "lead": "Ruang baca ringan, bersih, dan dirancang sepenuhnya untuk kenyamanan di layar ponsel.",
+    "lead": "Publikasi independen yang disusun ringan, langsung ke pokok persoalan, dan mudah dibaca dari ponsel.",
     "blocks": [
       {
         "type": "paragraph",
-        "html": "<strong>GRIFEED</strong> hadir dengan satu prinsip sederhana: tulisan yang baik layak dibaca tanpa gangguan. Tidak ada iklan pop-up, tidak ada pelacak berat, dan tidak ada tata letak yang berdesakan."
+        "html": "<strong>GRIFEED</strong> diterbitkan sebagai arsip tulisan harian—mulai dari catatan singkat, ulasan buku atau produk, hingga panduan praktis yang relevan."
       },
       {
         "type": "paragraph",
-        "html": "Seluruh isi halaman ini—mulai dari profil, tagline, warna aksen, hingga setiap artikel—dikelola secara visual langsung dari ponsel tanpa menyentuh baris kode."
+        "html": "Seluruh isi halaman ini dapat diperbarui langsung melalui panel penerbitan visual tanpa menyentuh berkas sumber."
       },
       {
-        "type": "quote",
-        "text": "Detail kecil menentukan ketenangan sebuah ruang baca.",
-        "cite": "GRIFEED"
+        "type": "heading",
+        "level": 2,
+        "text": "Kontak & Korespondensi"
+      },
+      {
+        "type": "paragraph",
+        "html": "Untuk koreksi tulisan, saran topik, atau kerja sama, gunakan tautan sosial media yang tercantum di bagian bawah situs."
       }
     ]
   },
@@ -38,7 +54,9 @@
     "instagram": "",
     "x": "",
     "threads": "",
-    "youtube": ""
+    "youtube": "",
+    "linkedin": "",
+    "github": ""
   },
-  "postsPerPage": 10
+  "postsPerPage": 12
 }
